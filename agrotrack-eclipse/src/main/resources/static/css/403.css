@@ -1,0 +1,65 @@
+/* Estilos para página 403 - AgroTrack */
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Fondo general suave, sin romper el layout del header */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #e5f7eb 0, #f8fcf8 55%, #eef3ee 100%);
+  color: #1f3220;
+}
+
+/* Área principal debajo del header */
+.ag-403-main {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+/* Tarjeta central del mensaje 403 */
+.ag-403-card {
+  max-width: 420px;
+  width: 100%;
+  padding: 28px 26px 26px;
+  text-align: left;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+}
+
+.ag-403-kicker {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  color: #7a8b78;
+}
+
+.ag-403-title {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+  color: #275a2b;
+}
+
+.ag-403-text {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: #4b5d4b;
+}
+
+.ag-403-footnote {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #7a8b78;
+}
+
+/* Botones de acción */
+.actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

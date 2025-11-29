@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empleado - AgroTrack</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous"
+  >
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="ag-page">
+  <div class="ag-page-inner">
+    <header class="ag-page-header">
+      <div>
+        <h1>Panel empleado</h1>
+        <p class="ag-page-subtitle">
+          Consulta y actualiza el stock de los productos de agroindustria.
+        </p>
+      </div>
+    </header>
+
+    <div id="empleadoMessage" style="margin:8px 0;"></div>
+
+    <section class="ag-card">
+      <header class="ag-card-header">
+        <h2>Productos</h2>
+        <div class="ag-card-actions">
+          <button id="btnRefresh" class="btn btn-light">Actualizar lista</button>
+          <button id="btnCrearProducto" class="btn btn-primary">Crear producto</button>
+
+          <!-- NUEVO: CSV productos (empleado) -->
+          <div class="ag-file-inline" title="Importar/Exportar CSV de productos">
+            <button id="btnExportProductos" class="btn btn-light">Exportar CSV</button>
+            <label for="importProductosFile" class="btn btn-light">Importar CSV</label>
+            <input type="file" id="importProductosFile" accept=".csv" hidden>
+          </div>
+        </div>
+      </header>
+
+      <!-- Buscador producto por ID -->
+      <div class="ag-inline-filters">
+        <div>
+          <label>Buscar producto por ID:
+            <input type="number" id="buscarProductoIdEmpleado" min="1">
+          </label>
+        </div>
+        <div>
+          <button id="btnBuscarProductoEmpleado" class="btn btn-primary">Buscar</button>
+          <button
+            id="btnLimpiarBusquedaProductoEmpleado"
+            class="btn btn-light"
+            title="Volver a la lista completa"
+          >
+            Limpiar
+          </button>
+        </div>
+        <div id="productoBusquedaMensajeEmpleado" style="color:crimson;"></div>
+      </div>
+
+      <!-- Banner de productos en riesgo -->
+      <div id="lowStockBanner" class="low-stock-banner" style="display:none;"></div>
+
+      <!-- Create product form for empleados with drag & drop -->
+      <section id="createProductSection" style="display:none;margin-top:16px;">
+        <h3>Crear producto</h3>
+        <form id="createProductForm" enctype="multipart/form-data" class="ag-form-grid ag-form-grid--2">
+          <div>
+            <label>Nombre:
+              <input type="text" id="p_nombre" name="nombre" required>
+            </label>
+            <label>Precio:
+              <input type="number" id="p_precio" name="precio" step="0.01" required>
+            </label>
+            <label>Stock:
+              <input type="number" id="p_stock" name="stock" required>
+            </label>
+            <label>Stock mínimo:
+              <input type="number" id="p_stockMinimo" name="stockMinimo">
+            </label>
+            <label>Categoría:
+              <select id="p_categoria" name="categoria.id">
+                <option value="">Sin categoría</option>
+              </select>
+            </label>
+          </div>
+
+          <div>
+            <label>Descripción:
+              <textarea id="p_descripcion" name="descripcion"></textarea>
+            </label>
+
+            <div id="dropZone">
+              Arrastra la imagen aquí o usa el botón para seleccionar un archivo.
+              <div id="dropPreview" style="margin-top:8px;"></div>
+            </div>
+            <input type="file" id="p_file" name="file" accept="image/*">
+
+            <div id="productFormErrors" class="form-error"></div>
+
+            <div style="margin-top:8px;">
+              <button type="submit" class="btn btn-primary">Crear</button>
+              <button type="button" id="cancelCreateProduct" class="btn btn-light">Cancelar</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <div class="ag-table-wrapper" style="margin-top:12px;">
+        <table class="ag-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Imagen</th>
+              <th>Nombre</th>
+              <th>Stock</th>
+              <th>Stock mín.</th>
+              <th>Categoría</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaProductos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Modal actualizar stock -->
+    <div
+      id="stockModal"
+      style="display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.4);align-items:center;justify-content:center;z-index:900;"
+    >
+      <div style="background:#fff;padding:16px;border-radius:10px;max-width:360px;margin:80px auto;">
+        <h3>Actualizar stock</h3>
+        <form id="stockForm" class="ag-form-grid">
+          <input type="hidden" id="stockProductId">
+          <label>Nuevo stock:
+            <input type="number" id="nuevoStock" required>
+          </label>
+          <div id="stockErrors" class="form-error"></div>
+          <div style="margin-top:8px;">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button type="button" id="cancelStock" class="btn btn-light">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal de imagen ampliada -->
+    <div id="imagePreviewModal" class="img-modal">
+      <img id="imagePreviewModalImg" alt="Vista ampliada de producto">
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/empleado.js"></script>
+
+  <!-- NUEVO: lógica CSV productos (empleado) -->
+  <script>
+    (function(){
+      const authFetch = (url, opts={}) =>
+        (window.agAuth && typeof window.agAuth.fetch === 'function')
+          ? window.agAuth.fetch(url, opts)
+          : fetch(url, opts);
+
+      const showToast = (msg, isError=false) => {
+        let el = document.getElementById('ag-csv-toast');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'ag-csv-toast';
+          el.className = 'csv-toast';
+          document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.classList.toggle('error', !!isError);
+        el.style.display = 'block';
+        setTimeout(() => el.style.display = 'none', 2600);
+      };
+
+      const btnExport = document.getElementById('btnExportProductos');
+      const fileInput = document.getElementById('importProductosFile');
+
+      if (btnExport) {
+        btnExport.addEventListener('click', async () => {
+          try {
+            const res = await authFetch('/api/productos/export.csv', { method: 'GET' });
+            if (!res.ok) throw new Error('No se pudo exportar productos.');
+            const blob = await res.blob();
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'productos.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(a.href);
+            showToast('CSV de productos exportado.');
+          } catch (e) {
+            showToast(e.message || 'Error al exportar productos.', true);
+          }
+        });
+      }
+
+      if (fileInput) {
+        fileInput.addEventListener('change', async (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          try {
+            const fd = new FormData();
+            fd.append('file', file);
+            const res = await authFetch('/api/productos/import', { method: 'POST', body: fd });
+            if (!res.ok) throw new Error('No se pudo importar productos.');
+            showToast('CSV de productos importado.');
+            document.getElementById('btnRefresh')?.click();
+          } catch (e) {
+            showToast(e.message || 'Error al importar productos.', true);
+          } finally {
+            ev.target.value = '';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

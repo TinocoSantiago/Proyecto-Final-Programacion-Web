@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>403 - Acceso denegado · AgroTrack</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous"
+  >
+
+  <!-- Estilos generales del sitio -->
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Estilos específicos para 403 -->
+  <link rel="stylesheet" href="/css/403.css">
+</head>
+<body>
+
+  <!-- El header lo inyecta header.js como en las demás páginas -->
+
+  <main class="ag-403-main">
+    <section class="ag-403-card">
+      <p class="ag-403-kicker">403 · Acceso denegado</p>
+      <h1 class="ag-403-title">Ups, este terreno es privado 🌱</h1>
+
+      <p class="ag-403-text">
+        No tienes permiso para acceder a este entorno.
+      </p>
+      <p class="ag-403-text">
+        Puede que necesites otro rol (admin, empleado o consulta) o iniciar sesión de nuevo.
+      </p>
+
+      <div class="actions">
+        <!-- ESTE es el botón que usa 403.js -->
+        <button id="volver" type="button" class="btn btn-success btn-sm">
+          Volver a mi espacio
+        </button>
+        <a href="/home.html" class="btn btn-outline-secondary btn-sm">
+          Ir al inicio
+        </a>
+      </div>
+
+      <p class="ag-403-footnote">
+        Si crees que esto es un error, contacta con el administrador del sistema.
+      </p>
+    </section>
+  </main>
+
+  <!-- JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/403.js"></script>
+</body>
+</html>

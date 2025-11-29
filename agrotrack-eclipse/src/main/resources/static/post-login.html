@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post Login - AgroTrack</title>
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="ag-page">
+  <main class="ag-page-inner">
+    <h1>Procesando inicio de sesión...</h1>
+    <p id="msg">Redirigiendo según rol...</p>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/header.js"></script>
+  <script>
+    (async function(){
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get('token');
+      const targetFromQuery = params.get('target');
+      if (!token) {
+        document.getElementById('msg').textContent = 'Token no encontrado. Redirigiendo a login...';
+        setTimeout(() => window.location.href = '/login.html', 800);
+        return;
+      }
+      // Save token and call /api/auth/me
+      window.agAuth.saveToken(decodeURIComponent(token));
+
+      // If the OAuth handler sent an explicit target, prefer it as a fast-path
+      if (targetFromQuery) {
+        const t = targetFromQuery;
+        if (t === 'admin') { window.location.href = '/admin.html'; return; }
+        if (t === 'empleado') { window.location.href = '/empleado.html'; return; }
+        if (t === 'consulta') { window.location.href = '/consulta.html'; return; }
+      }
+
+      try {
+        const info = await window.agAuth.getMe();
+        // If targetPage is provided use it
+        if (info && info.targetPage) {
+          if (info.targetPage === 'admin') window.location.href = '/admin.html';
+          else if (info.targetPage === 'empleado') window.location.href = '/empleado.html';
+          else if (info.targetPage === 'consulta') window.location.href = '/consulta.html';
+          else window.location.href = '/';
+        } else {
+          // fallback: inspect roles
+          window.agAuth.redirectByRole(info.roles);
+        }
+      } catch (err) {
+        console.error('Error en post-login getMe', err);
+        setTimeout(() => window.location.href = '/login.html', 800);
+      }
+    })();
+  </script>
+</body>
+</html>

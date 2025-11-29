@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta - AgroTrack</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous"
+  >
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="ag-page">
+  <div class="ag-page-inner">
+    <header class="ag-page-header">
+      <div>
+        <h1>Panel consulta</h1>
+        <p class="ag-page-subtitle">
+          Entorno de solo lectura: visualiza el inventario sin modificarlo.
+        </p>
+      </div>
+    </header>
+
+    <!-- mensaje de acceso / errores (lo inserta consulta.js) -->
+
+    <section class="ag-card">
+      <header class="ag-card-header">
+        <h2>Productos (solo lectura)</h2>
+        <div class="ag-card-actions">
+          <button id="btnRefresh" class="btn btn-light">Actualizar lista</button>
+        </div>
+      </header>
+
+      <!-- Buscador producto por ID -->
+      <div class="ag-inline-filters">
+        <div>
+          <label>Buscar producto por ID:
+            <input type="number" id="buscarProductoIdConsulta" min="1">
+          </label>
+        </div>
+        <div>
+          <button id="btnBuscarProductoConsulta" class="btn btn-primary">Buscar</button>
+          <button
+            id="btnLimpiarBusquedaProductoConsulta"
+            class="btn btn-light"
+            title="Volver a la lista completa"
+          >
+            Limpiar
+          </button>
+        </div>
+        <div id="productoBusquedaMensajeConsulta" style="color:crimson;"></div>
+      </div>
+
+      <!-- Banner de riesgo -->
+      <div id="lowStockBanner" class="low-stock-banner" style="display:none;"></div>
+
+      <div class="ag-table-wrapper" style="margin-top:8px;">
+        <table class="ag-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Imagen</th>
+              <th>Nombre</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Stock mín.</th>
+            </tr>
+          </thead>
+          <tbody id="tablaProductos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Modal de imagen ampliada -->
+    <div id="imagePreviewModal" class="img-modal">
+      <img id="imagePreviewModalImg" alt="Vista ampliada de producto">
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/consulta.js"></script>
+</body>
+</html>

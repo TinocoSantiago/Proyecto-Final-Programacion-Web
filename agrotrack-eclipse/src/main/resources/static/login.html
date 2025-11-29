@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - AgroTrack</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous"
+  >
+
+  <!-- Estilos propios (sobrescriben Bootstrap donde aplique) -->
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Bootstrap Icons para los íconos de Google y GitHub -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+  >
+</head>
+<body class="ag-page">
+
+<main class="login-page">
+  <section class="login-card">
+    <h1 class="login-title text-center">AgroTrack</h1>
+    <p class="login-subtitle text-center">
+      Inicia sesión para gestionar el inventario agroindustrial.
+    </p>
+
+    <noscript>
+      <p style="color:#d32f2f">
+        JavaScript es necesario para usar esta aplicación. Habilítalo en tu navegador.
+      </p>
+    </noscript>
+
+    <form id="loginForm" aria-label="Formulario de inicio de sesión" class="mt-2">
+      <div class="mb-2">
+        <label for="username" class="form-label">Usuario</label>
+        <input
+          type="text"
+          id="username"
+          class="form-control"
+          required
+          aria-required="true"
+          autocomplete="username"
+        >
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <input
+          type="password"
+          id="password"
+          class="form-control"
+          required
+          aria-required="true"
+          autocomplete="current-password"
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary w-100"
+        id="loginSubmit"
+      >
+        Ingresar
+      </button>
+    </form>
+
+    <p id="mensaje"></p>
+
+    <!-- Botones sociales con íconos de Bootstrap -->
+    <div id="socialLogin" class="mt-3">
+      <p class="text-muted mb-2 text-center">O inicia sesión con:</p>
+
+      <a
+        class="oauth-btn oauth-btn-google w-100"
+        href="/oauth2/authorization/google"
+        id="googleBtn"
+      >
+        <i class="bi bi-google me-2"></i>
+        <span>Continuar con Google</span>
+      </a>
+
+      <a
+        class="oauth-btn oauth-btn-github w-100"
+        href="/oauth2/authorization/github"
+        id="githubBtn"
+      >
+        <i class="bi bi-github me-2"></i>
+        <span>Continuar con GitHub</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- Bootstrap JS -->
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+  crossorigin="anonymous"
+></script>
+<script src="/js/auth.js"></script>
+<script src="/js/header.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>
